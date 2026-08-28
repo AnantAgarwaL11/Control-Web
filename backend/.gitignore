@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+knowledge_base.json
+webcontrol.db
+workflows.json
+# Secrets
+.env
+settings.json
+
+# Runtime data (generated at runtime, not for version control)
+scheduled_tasks.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+

@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: webcontrol-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8000
+    volumes:
+      - ./backend/webcontrol.db:/app/webcontrol.db
+      - ./backend/workflows.json:/app/workflows.json
+      - ./backend/knowledge_base.json:/app/knowledge_base.json
+      - ./backend/scheduled_tasks.json:/app/scheduled_tasks.json
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: webcontrol-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped

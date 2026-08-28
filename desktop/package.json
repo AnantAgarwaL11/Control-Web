@@ -1,0 +1,67 @@
+{
+  "name": "web-control-desktop",
+  "version": "1.0.2",
+  "description": "Production desktop wrapper for Web Control",
+  "main": "main.js",
+  "homepage": "./",
+  "private": true,
+  "scripts": {
+    "start": "node start-electron.js",
+    "dev": "node start-electron.js --dev",
+    "build": "electron-builder",
+    "build:dir": "electron-builder --dir",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "devDependencies": {
+    "electron": "^36.9.5",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.webcontrol.desktop",
+    "productName": "Web Control",
+    "files": [
+      "main.js",
+      "preload.js",
+      "icons/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "../backend/dist/webcontrol", "to": "backend" },
+      { "from": "resources/node", "to": "node" },
+      { "from": "resources/mcp-runtime", "to": "mcp-runtime", "filter": ["package.json", "node_modules/**/*"] },
+      { "from": "icons", "to": "icons" },
+      { "from": "../frontend/.next/standalone", "to": "frontend" }
+    ],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "certificateFile": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "your-username",
+      "repo": "web-control"
+    }
+  }
+}

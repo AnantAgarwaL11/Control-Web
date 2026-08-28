@@ -1,0 +1,7 @@
+{
+  "name": "webcontrol-mcp-runtime",
+  "private": true,
+  "dependencies": {
+    "chrome-devtools-mcp": "1.4.0"
+  }
+}
